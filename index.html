@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COSMOS – Khám phá vũ trụ</title>
+<meta name="claude:search" content="Trang web thiên văn tương tác tiếng Việt COSMOS: bầu trời sao phản ứng theo con trỏ, hệ Mặt Trời chuyển động, thiên hà xoắn ốc, hố đen, vòng đời sao và các cột mốc khám phá. Người xem chạm vào hành tinh, chỉnh tốc độ và khối lượng hố đen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04061a;--ink:#e8ecff;--dim:#a3abd4;--vio:#8b5cf6;--cy:#38d5ff;--line:#8b9cff33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 54px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden}
+#neb,#sky{position:fixed;pointer-events:none}
+#neb{inset:-20%;z-index:-2;background:radial-gradient(35% 28% at 25% 30%,#6d28d966,transparent 70%),radial-gradient(30% 38% at 78% 55%,#0ea5e944,transparent 70%),radial-gradient(45% 22% at 50% 80%,#c026d333,transparent 70%);animation:drift 30s ease-in-out infinite alternate}
+#sky{top:0;left:0;width:100%;height:100%;z-index:-1}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(8deg) scale(1.1)}}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:12px 5vw;background:#04061ad9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:14px}
+nav a:first-child{margin-right:auto;letter-spacing:.3em}
+nav a:hover{color:var(--cy)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{min-height:82vh;display:grid;place-content:center;text-align:center;padding:24px}
+h1{font-weight:200;font-size:clamp(3rem,14vw,9rem);line-height:1.15;letter-spacing:.18em;padding-left:.18em;background:linear-gradient(100deg,#fff,var(--cy),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #8b5cf699)}
+.lead{font-size:clamp(1.2rem,4vw,1.8rem)}
+.sub{color:var(--dim);max-width:60ch;margin:8px 0 22px}
+header .sub{margin-inline:auto}
+.btn,.chips button{display:inline-block;font:inherit;color:var(--ink);background:#8b5cf626;border:1px solid var(--line);border-radius:99px;padding:9px 20px;cursor:pointer}
+.chips button[aria-pressed=true],.btn:hover{background:linear-gradient(90deg,#7c3aed,#2563eb);box-shadow:0 0 22px #8b5cf688}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}
+.rv{opacity:0;transform:translateY(36px) scale(.96);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+h2{font-weight:200;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#0d1138b3}
+.card h3{font-size:1.05rem;color:var(--cy)}
+.card p{color:var(--dim);font-size:14px}
+.view{display:block;width:100%}
+label{display:block;font-size:14px;color:var(--dim);margin-top:10px}
+input{width:100%;accent-color:var(--vio)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{font-size:13px;padding:5px 13px}
+.hole{position:relative;height:290px}
+.layer{position:absolute;inset:0;display:grid;place-items:center;perspective:700px}
+.front{clip-path:inset(50% 0 0 0)}
+.disk{width:min(360px,100%);aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff8a3d,#ffe0a3,#8b5cf6,#38d5ff33,#ff8a3d);-webkit-mask:radial-gradient(closest-side,#0000 40%,#000 52%,#0000);mask:radial-gradient(closest-side,#0000 40%,#000 52%,#0000);transform:rotateX(76deg);animation:spin 6s linear infinite}
+@keyframes spin{from{transform:rotateX(76deg) rotate(0)}to{transform:rotateX(76deg) rotate(360deg)}}
+.core{position:absolute;left:calc(50% - 60px);top:calc(50% - 60px);width:120px;height:120px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #ffd9a0,0 0 30px 9px #ff8a3d88,0 0 80px 30px #8b5cf655}
+.o{height:64px;display:flex;align-items:center}
+.orb{width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 45%,#000a);box-shadow:0 0 26px var(--c)}
+footer{text-align:center;color:var(--dim);padding:30px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="neb"></div>
+<canvas id="sky"></canvas>
+<nav><a href="#top">COSMOS</a><a href="#solar">Hệ Mặt Trời</a><a href="#galaxy">Thiên hà</a><a href="#blackhole">Hố đen</a><a href="#stars">Các vì sao</a><a href="#explore">Khám phá</a></nav>
+<header id="top"><div id="hero">
+<h1>COSMOS</h1>
+<p class="lead">Khám phá vũ trụ</p>
+<p class="sub">“Beyond the Stars – Khám phá những điều nằm ngoài giới hạn của bầu trời.”</p>
+<a class="btn" href="#solar">Bắt đầu hành trình</a>
+</div></header>
+<main>
+<section id="solar" class="rv">
+<h2>Hệ Mặt Trời</h2>
+<p class="sub">Chạm vào một hành tinh để tìm hiểu. Kích thước và khoảng cách không theo tỉ lệ thật.</p>
+<canvas id="sol" class="view" aria-label="Các hành tinh quay quanh Mặt Trời"></canvas>
+<label for="spd">Tốc độ thời gian</label><input id="spd" type="range" min="0" max="4" step="0.1" value="1">
+<div id="chips" class="chips"></div>
+<div id="info" class="card" aria-live="polite"></div>
+</section>
+<section id="galaxy" class="rv">
+<h2>Dải Ngân Hà và xa hơn</h2>
+<p class="sub">Hệ Mặt Trời nằm trong một nhánh xoắn của Ngân Hà, cách tâm khoảng 26.000 năm ánh sáng.</p>
+<canvas id="gal" class="view" aria-label="Thiên hà xoắn ốc đang quay"></canvas>
+<div class="grid" data-k="g"></div>
+</section>
+<section id="blackhole" class="rv">
+<h2>Hố đen</h2>
+<p class="sub">Vùng không gian có hấp dẫn mạnh đến mức ánh sáng cũng không thể thoát ra.</p>
+<div class="hole"><div class="layer"><i class="disk"></i></div><i class="core"></i><div class="layer front"><i class="disk"></i></div></div>
+<label for="mass">Thử đổi khối lượng hố đen</label><input id="mass" type="range" min="0" max="10" step="0.1" value="1">
+<p id="rs" class="sub"></p>
+<div class="grid" data-k="b"></div>
+</section>
+<section id="stars" class="rv">
+<h2>Cuộc đời một vì sao</h2>
+<p class="sub">Khối lượng quyết định ngôi sao sống bao lâu và kết thúc ra sao.</p>
+<div class="grid" id="life"></div>
+</section>
+<section id="explore" class="rv">
+<h2>Những cột mốc khám phá</h2>
+<div class="grid" data-k="e"></div>
+</section>
+</main>
+<footer>COSMOS – Beyond the Stars</footer>
+<script>
+const $=s=>document.querySelector(s),R=Math.random,TAU=Math.PI*2;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let K,S,G,stars=[],mx=-999,my=-999,sel=2;
+function fit(el,h){const d=Math.min(devicePixelRatio||1,2),w=el.clientWidth;if(h)el.style.height=h+"px";const H=h||el.clientHeight;el.width=w*d;el.height=H*d;const c=el.getContext("2d");c.setTransform(d,0,0,d,0,0);return{el,c,w,h:H}}
+function size(){K=fit($("#sky"));const w=$("#sol").clientWidth;S=fit($("#sol"),w<600?w*.95:w*.55);G=fit($("#gal"),w<600?w*.7:w*.42);
+stars=Array.from({length:Math.min(2400,K.w*K.h/450|0)},()=>({x:R()*K.w,y:R()*K.h,z:R()*.85+.15,p:R()*TAU}))}
+function sky(t){const{c,w,h}=K;c.clearRect(0,0,w,h);
+if(mx>-999){const g=c.createRadialGradient(mx,my,0,mx,my,140);g.addColorStop(0,"#8b5cf655");g.addColorStop(1,"#8b5cf600");c.fillStyle=g;c.fillRect(mx-140,my-140,280,280)}
+for(const s of stars){let x=s.x,y=((s.y-scrollY*s.z*.15)%h+h)%h,a=.3+.7*Math.abs(Math.sin(t*.0012*s.z+s.p)),r=s.z*1.8;
+const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1,near=d<140;
+if(near){const f=1-d/140;x+=dx/d*f*22;y+=dy/d*f*22;r+=f*2.5;a=1;c.globalAlpha=f*.5;c.strokeStyle="#38d5ff";c.beginPath();c.moveTo(mx,my);c.lineTo(x,y);c.stroke()}
+c.globalAlpha=a;c.fillStyle=near?"#9eeaff":"#fff";c.fillRect(x,y,r,r)}
+c.globalAlpha=1}
+
+const P=[["Sao Thủy","#b8b2a8",4,88,"Gần Mặt Trời nhất, một năm chỉ dài 88 ngày."],
+["Sao Kim","#e8bd6f",7,225,"Hành tinh nóng nhất (khoảng 465°C) và tự quay ngược chiều."],
+["Trái Đất","#3f8cff",7.5,365,"Nơi duy nhất đã biết có sự sống."],
+["Sao Hỏa","#d9603b",5.5,687,"Có Olympus Mons, ngọn núi lửa cao nhất Hệ Mặt Trời."],
+["Sao Mộc","#cf9f74",17,4333,"Hành tinh lớn nhất. Vết Đỏ Lớn là một cơn bão khổng lồ."],
+["Sao Thổ","#e3c98f",14,10759,"Nổi bật với hệ vành đai bằng băng và đá."],
+["Sao Thiên Vương","#8fe3e8",10.5,30687,"Trục nghiêng khoảng 98°, như đang lăn trên quỹ đạo."],
+["Sao Hải Vương","#4a6cf0",10,60190,"Gió cực mạnh, có thể vượt 2.000 km/h."]
+].map(([n,col,s,d,f],i)=>({n,col,s,d,f,i,a:R()*TAU,x:0,y:0}));
+function pick(i){sel=i;const p=P[i],y=p.d<1000?p.d+" ngày":(p.d/365.25).toFixed(1).replace(".",",")+" năm";
+$("#info").innerHTML=`<h3>${p.n}</h3><p>${p.f} Một vòng quanh Mặt Trời mất ${y}.</p>`;
+[...$("#chips").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i))}
+P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p.n;b.onclick=()=>pick(i);$("#chips").append(b)});pick(2);
+function solar(t){const{c,w,h}=S,cx=w/2,cy=h/2,k=Math.max(.6,Math.min(1.2,w/850)),ey=w<600?.8:.48;c.clearRect(0,0,w,h);
+for(const p of P){const o=w*.46*(.2+.8*p.i/7);c.beginPath();c.ellipse(cx,cy,o,o*ey,0,0,TAU);c.strokeStyle=p.i==sel?"#38d5ffbb":"#8b9cff33";c.stroke();p.x=cx+Math.cos(p.a)*o;p.y=cy+Math.sin(p.a)*o*ey}
+for(const p of [...P,{y:cy}].sort((a,b)=>a.y-b.y)){
+if(!p.n){const r=54*k,g=c.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,"#fff6c8");g.addColorStop(.3,"#ffb02e");g.addColorStop(.38,"#ff7a1888");g.addColorStop(1,"#ff7a1800");c.fillStyle=g;c.beginPath();c.arc(cx,cy,r,0,TAU);c.fill();continue}
+const r=p.s*k,dx=cx-p.x,dy=cy-p.y,d=Math.hypot(dx,dy)||1,lx=p.x+dx/d*r*.6,ly=p.y+dy/d*r*.6;
+const ring=a=>{c.beginPath();c.ellipse(p.x,p.y,r*2.1,r*.7,-.25,a,a+Math.PI);c.strokeStyle="#e8d6a8bb";c.lineWidth=r*.35;c.stroke();c.lineWidth=1};
+if(p.i==5)ring(Math.PI);
+c.save();c.beginPath();c.arc(p.x,p.y,r,0,TAU);c.clip();c.fillStyle=p.col;c.fillRect(p.x-r,p.y-r,2*r,2*r);
+c.fillStyle=p.i==2?"#3fae6acc":"#0003";
+for(let j=0;j<3;j++){const u=((t*.0003+j/3)%1)*4-2;c.beginPath();c.ellipse(p.x+u*r,p.y+(j-1)*r*.5,r*.55,r*.2,0,0,TAU);c.fill()}
+const g=c.createRadialGradient(lx,ly,0,lx,ly,r*2);g.addColorStop(0,"#ffffff88");g.addColorStop(.35,"#00000000");g.addColorStop(1,"#000000e6");c.fillStyle=g;c.fillRect(p.x-r,p.y-r,2*r,2*r);c.restore();
+if(p.i==5)ring(0);
+if(p.i==sel){c.fillStyle="#fff";c.font="13px 'Be Vietnam Pro',sans-serif";c.textAlign="center";c.fillText(p.n,p.x,p.y-r-10)}}}
+$("#sol").onclick=e=>{const b=e.currentTarget.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best,m=28;for(const p of P){const d=Math.hypot(p.x-x,p.y-y);if(d<m){m=d;best=p}}if(best)pick(best.i)};
+
+const gp=Array.from({length:2200},(_,i)=>{const r=R()**.8;return{r,a:(i%3)*TAU/3+r*5+(R()-.5)*(1.2-r*.7),s:R()*1.6+.5,c:r<.22?"#ffe6b8":R()<.5?"#a78bfa":"#38d5ff"}});
+function galaxy(t){const{c,w,h}=G,cx=w/2,cy=h/2,m=Math.min(w*.47,h*1.15);c.clearRect(0,0,w,h);
+const g=c.createRadialGradient(cx,cy,0,cx,cy,m*.4);g.addColorStop(0,"#ffe6b8aa");g.addColorStop(1,"#8b5cf600");c.fillStyle=g;c.fillRect(0,0,w,h);
+for(const p of gp){const a=p.a-t*.00007;c.fillStyle=p.c;c.fillRect(cx+Math.cos(a)*p.r*m,cy+Math.sin(a)*p.r*m*.42,p.s,p.s)}}
+
+const C={g:[["Dải Ngân Hà","Thiên hà xoắn ốc có thanh, chứa khoảng 100–400 tỷ ngôi sao."],["Andromeda (M31)","Thiên hà lớn gần ta nhất, cách khoảng 2,5 triệu năm ánh sáng."],["Đám mây Magellan Lớn","Thiên hà vệ tinh của Ngân Hà, cách khoảng 160.000 năm ánh sáng."],["Messier 87","Thiên hà elip khổng lồ, cách khoảng 55 triệu năm ánh sáng."]],
+b:[["Chân trời sự kiện","Ranh giới mà một khi vượt qua thì không gì quay lại được, kể cả ánh sáng."],["Sagittarius A*","Hố đen ở tâm Ngân Hà, nặng khoảng 4 triệu lần Mặt Trời."],["M87*","Nặng khoảng 6,5 tỷ lần Mặt Trời, là hố đen đầu tiên được chụp ảnh."],["Bức xạ Hawking","Theo lý thuyết, hố đen phát bức xạ rất yếu và bốc hơi dần. Hiện chưa quan sát được."]],
+e:[["2015: Sóng hấp dẫn","LIGO lần đầu ghi nhận sóng từ hai hố đen sáp nhập."],["2019: Ảnh hố đen","Event Horizon Telescope công bố hình ảnh M87*."],["2022: James Webb","Kính JWST công bố những ảnh khoa học đầu tiên, nhìn sâu về vũ trụ sơ khai."],["2025: Vera Rubin","Đài quan sát Rubin công bố ảnh đầu tiên, chuẩn bị cho cuộc khảo sát bầu trời 10 năm."],["2025: 3I/ATLAS","Phát hiện vật thể liên sao thứ ba đi qua Hệ Mặt Trời."]]};
+const card=(a,b,x="")=>`<article class="card">${x}<h3>${a}</h3><p>${b}</p></article>`;
+document.querySelectorAll("[data-k]").forEach(el=>el.innerHTML=C[el.dataset.k].map(([a,b])=>card(a,b)).join(""));
+$("#life").innerHTML=[["Tinh vân","Mây khí và bụi co lại dưới lực hấp dẫn.","#c084fc",54],["Tiền sao","Lõi nóng dần nhưng chưa đốt hydro ổn định.","#fb923c",30],["Dãy chính","Hydro hợp nhất thành heli. Mặt Trời đang ở giai đoạn này.","#fde047",36],["Sao khổng lồ đỏ","Cạn hydro ở lõi, sao phình to và bề mặt nguội đi.","#f87171",58],["Cái kết","Sao cỡ Mặt Trời thành sao lùn trắng. Sao rất nặng nổ siêu tân tinh, để lại sao neutron hoặc hố đen.","#bae6fd",18]]
+.map(([a,b,col,s],i)=>card(`${i+1}. ${a}`,b,`<div class="o"><i class="orb" style="--c:${col};--s:${s}px"></i></div>`)).join("");
+function mass(){const M=10**$("#mass").value,f=v=>v.toLocaleString("vi-VN",{maximumSignificantDigits:3});$("#rs").textContent=`Nặng ${f(M)} lần Mặt Trời → bán kính chân trời sự kiện khoảng ${f(M*2.95)} km (hố đen không quay).`}
+$("#mass").oninput=mass;mass();
+
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
+const off=()=>{mx=my=-999};
+addEventListener("pointercancel",off);
+addEventListener("pointerup",e=>{if(e.pointerType!="mouse")off()});
+document.documentElement.addEventListener("pointerleave",off);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.04});
+document.querySelectorAll(".rv").forEach(s=>io.observe(s));
+addEventListener("scroll",()=>{if(calm)return;const h=$("#hero");h.style.transform=`translateY(${scrollY*.35}px)`;h.style.opacity=Math.max(0,1-scrollY/550)},{passive:true});
+const seen=el=>{const b=el.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};
+let last=0,lw=innerWidth;
+addEventListener("resize",()=>{if(innerWidth!=lw){lw=innerWidth;size()}});
+function loop(now){const dt=Math.min(50,now-last),v=$("#spd").value*(calm?.2:1),t=calm?0:now;last=now;
+for(const p of P)p.a+=dt*.0007*v*Math.sqrt(88/p.d);
+sky(t);if(seen(S.el))solar(t);if(seen(G.el))galaxy(t);requestAnimationFrame(loop)}
+size();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
